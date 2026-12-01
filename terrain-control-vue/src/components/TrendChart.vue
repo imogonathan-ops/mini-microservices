@@ -3,9 +3,12 @@ import { computed } from 'vue'
 import { Line } from 'vue-chartjs'
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Filler, Legend, type ChartOptions } from 'chart.js'
 import type { Measurement } from '../types/domain'
+
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Filler, Legend)
+
 const props = withDefaults(defineProps<{ points: Measurement[]; metric?: 'temperature' | 'humidity' }>(), { metric: 'temperature' })
 const isTemp = computed(() => props.metric === 'temperature')
+
 const dataset = computed(() => {
   const points = props.points.slice(-55)
   const color = isTemp.value ? '#50dec2' : '#8b9cff'
